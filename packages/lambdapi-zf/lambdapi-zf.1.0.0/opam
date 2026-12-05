@@ -1,0 +1,34 @@
+opam-version: "2.0"
+synopsis: "Isabelle/ZF (ZF set theory with choice) ported to Lambdapi"
+description: """
+A complete Lambdapi port of Isabelle/ZF: Zermelo-Fraenkel set theory with
+the Axiom of Choice, in first-order logic. Every named fact of every theory
+of Isabelle's src/ZF (3105 definitions and lemmas: ordinals, cardinals and
+cardinal arithmetic, well-founded recursion, fixed points and the inductive
+package, naturals, integers and binary integers, lists, finite sets, order
+types, Zorn's lemma, ...) has a fully proved port, with no admits. Beyond
+the standard library's classical logic, the trusted base is exactly
+Isabelle/ZF's axioms, stated verbatim, plus choice.
+Modules live under the root path ZF (e.g. require open ZF.ZFC).
+Isabelle/ZF is by Lawrence C Paulson and contributors.
+"""
+maintainer: ["cciaranddunne@gmail.com"]
+authors: ["Ciaran Dunne"]
+license: "BSD-3-Clause"
+homepage: "https://github.com/ciaran-matthew-dunne/lambdapi-zf"
+bug-reports: "https://github.com/ciaran-matthew-dunne/lambdapi-zf/issues"
+dev-repo: "git+https://github.com/ciaran-matthew-dunne/lambdapi-zf.git"
+build: [ make ]
+install: [ make "install" ]
+depends: [
+  "lambdapi" {>= "4.0.0"}
+  "lambdapi-stdlib" {>= "2.0.0"}
+]
+url {
+  src:
+    "https://github.com/ciaran-matthew-dunne/lambdapi-zf/archive/refs/tags/1.0.0.tar.gz"
+  checksum: [
+    "sha256=00a7c8647e2d842f511d0e387563cf8db94c1085f9d12d5abd795e08269ae74e"
+    "sha512=83fadb3a27f69c8e0d397603d92f3cccb77c56c2b100c9d87f7457b8f368ee83c342656cef533b0e48ade2f1f8b4b334b05a2d35d8bb872be634fe46ce30610e"
+  ]
+}
